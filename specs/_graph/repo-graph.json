@@ -6679,8 +6679,8 @@
       "ts_interface": 323,
       "ui_primitive": 29
     },
-    "generated_at": "2026-11-16T06:55:24Z",
-    "git_head": "24b8062a67ab994df96629a8bc1db720e432e76a",
+    "generated_at": "2026-12-09T07:25:40Z",
+    "git_head": "ce7491892f3a7cac18d96510ae7e3475d12f287c",
     "warnings": [
       "59 frontend client call(s) did not match any backend endpoint by method+path",
       "frontend Api group 'aiUsageApi' did not match any backend domain (add an entry to specs/_graph/domain-aliases.json to resolve)",
