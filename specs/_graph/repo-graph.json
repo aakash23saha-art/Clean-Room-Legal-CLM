@@ -859,6 +859,18 @@
       "type": "calls"
     },
     {
+      "from": "endpoint_client_fn:intakeApi.addComment",
+      "matched": true,
+      "to": "endpoint:intake:POST:/intake/requests/{request_id}/comments",
+      "type": "calls"
+    },
+    {
+      "from": "endpoint_client_fn:intakeApi.answer",
+      "matched": true,
+      "to": "endpoint:intake:POST:/intake/requests/{request_id}/answers",
+      "type": "calls"
+    },
+    {
       "from": "endpoint_client_fn:intakeApi.approvalChain",
       "matched": true,
       "to": "endpoint:intake:GET:/intake/requests/{request_id}/approval-chain",
@@ -886,6 +898,12 @@
       "from": "endpoint_client_fn:intakeApi.assignees",
       "matched": true,
       "to": "endpoint:intake:GET:/intake/assignees",
+      "type": "calls"
+    },
+    {
+      "from": "endpoint_client_fn:intakeApi.comments",
+      "matched": true,
+      "to": "endpoint:intake:GET:/intake/requests/{request_id}/comments",
       "type": "calls"
     },
     {
@@ -3587,6 +3605,11 @@
     },
     {
       "from": "domain:backend:intake",
+      "to": "endpoint:intake:GET:/intake/requests/{request_id}/comments",
+      "type": "contains"
+    },
+    {
+      "from": "domain:backend:intake",
       "to": "endpoint:intake:GET:/intake/requests/{request_id}/counterparty",
       "type": "contains"
     },
@@ -3672,7 +3695,17 @@
     },
     {
       "from": "domain:backend:intake",
+      "to": "endpoint:intake:POST:/intake/requests/{request_id}/answers",
+      "type": "contains"
+    },
+    {
+      "from": "domain:backend:intake",
       "to": "endpoint:intake:POST:/intake/requests/{request_id}/assign-to-me",
+      "type": "contains"
+    },
+    {
+      "from": "domain:backend:intake",
+      "to": "endpoint:intake:POST:/intake/requests/{request_id}/comments",
       "type": "contains"
     },
     {
@@ -3753,6 +3786,11 @@
     {
       "from": "domain:backend:intake",
       "to": "endpoint:intake:PUT:/intake/requests/{request_id}/parties",
+      "type": "contains"
+    },
+    {
+      "from": "domain:backend:intake",
+      "to": "model:intake:IntakeComment",
       "type": "contains"
     },
     {
@@ -6201,6 +6239,13 @@
     },
     {
       "column": "request_id",
+      "from": "model:intake:IntakeComment",
+      "resolved": true,
+      "to": "model:intake:IntakeRequest",
+      "type": "fk"
+    },
+    {
+      "column": "request_id",
       "from": "model:intake:IntakeDocument",
       "resolved": true,
       "to": "model:intake:IntakeRequest",
@@ -7421,6 +7466,16 @@
       "from": "migration:0092_notice_dept_viewers",
       "to": "migration:0091_notice_triggers",
       "type": "migration_down"
+    },
+    {
+      "from": "migration:0093_intake_comment",
+      "to": "migration:0092_notice_dept_viewers",
+      "type": "migration_down"
+    },
+    {
+      "from": "migration:0094_finished_runs_complete",
+      "to": "migration:0093_intake_comment",
+      "type": "migration_down"
     }
   ],
   "metadata": {
@@ -7428,20 +7483,20 @@
       "celery_task": 5,
       "domain_backend": 38,
       "domain_frontend": 25,
-      "edges_total": 1324,
-      "endpoint": 415,
-      "endpoint_client_fn": 405,
+      "edges_total": 1334,
+      "endpoint": 418,
+      "endpoint_client_fn": 408,
       "endpoint_client_group": 38,
       "integration": 6,
-      "migration": 108,
-      "model": 111,
+      "migration": 110,
+      "model": 112,
       "page": 53,
-      "schema": 401,
-      "ts_interface": 486,
+      "schema": 404,
+      "ts_interface": 487,
       "ui_primitive": 29
     },
-    "generated_at": "2026-12-18T11:12:58Z",
-    "git_head": "dfc2fad177cf221adee0fd0950e9e5821efa6b73",
+    "generated_at": "2026-12-23T10:07:10Z",
+    "git_head": "5df2941efb44b069e39857cdec2f0b3cebe81df3",
     "warnings": [
       "93 frontend client call(s) did not match any backend endpoint by method+path",
       "endpoints.ts: courtApi.orderBlob has no apiFetch/apiDownload call",
@@ -10142,6 +10197,17 @@
     {
       "domain": "intake",
       "file": "backend/app/intake/routes.py",
+      "id": "endpoint:intake:GET:/intake/requests/{request_id}/comments",
+      "method": "GET",
+      "path": "/intake/requests/{request_id}/comments",
+      "permission": null,
+      "request_model": null,
+      "response_model": "list[RequestCommentResponse]",
+      "type": "endpoint"
+    },
+    {
+      "domain": "intake",
+      "file": "backend/app/intake/routes.py",
       "id": "endpoint:intake:GET:/intake/requests/{request_id}/counterparty",
       "method": "GET",
       "path": "/intake/requests/{request_id}/counterparty",
@@ -10329,12 +10395,34 @@
     {
       "domain": "intake",
       "file": "backend/app/intake/routes.py",
+      "id": "endpoint:intake:POST:/intake/requests/{request_id}/answers",
+      "method": "POST",
+      "path": "/intake/requests/{request_id}/answers",
+      "permission": null,
+      "request_model": "RequestAnswers",
+      "response_model": "RequestResponse",
+      "type": "endpoint"
+    },
+    {
+      "domain": "intake",
+      "file": "backend/app/intake/routes.py",
       "id": "endpoint:intake:POST:/intake/requests/{request_id}/assign-to-me",
       "method": "POST",
       "path": "/intake/requests/{request_id}/assign-to-me",
       "permission": null,
       "request_model": null,
       "response_model": "RequestResponse",
+      "type": "endpoint"
+    },
+    {
+      "domain": "intake",
+      "file": "backend/app/intake/routes.py",
+      "id": "endpoint:intake:POST:/intake/requests/{request_id}/comments",
+      "method": "POST",
+      "path": "/intake/requests/{request_id}/comments",
+      "permission": null,
+      "request_model": "RequestCommentCreate",
+      "response_model": "RequestCommentResponse",
       "type": "endpoint"
     },
     {
@@ -14355,6 +14443,28 @@
     {
       "download": false,
       "group": "intakeApi",
+      "http_method": "POST",
+      "id": "endpoint_client_fn:intakeApi.addComment",
+      "method_name": "addComment",
+      "path_normalized": "/intake/requests/{param}/comments",
+      "path_template": "/intake/requests/${id}/comments",
+      "response_type": "RequestComment",
+      "type": "endpoint_client_fn"
+    },
+    {
+      "download": false,
+      "group": "intakeApi",
+      "http_method": "POST",
+      "id": "endpoint_client_fn:intakeApi.answer",
+      "method_name": "answer",
+      "path_normalized": "/intake/requests/{param}/answers",
+      "path_template": "/intake/requests/${id}/answers",
+      "response_type": "IntakeRequest",
+      "type": "endpoint_client_fn"
+    },
+    {
+      "download": false,
+      "group": "intakeApi",
       "http_method": "GET",
       "id": "endpoint_client_fn:intakeApi.approvalChain",
       "method_name": "approvalChain",
@@ -14405,6 +14515,17 @@
       "path_normalized": "/intake/assignees",
       "path_template": "/intake/assignees",
       "response_type": "IntakeAssignee[]",
+      "type": "endpoint_client_fn"
+    },
+    {
+      "download": false,
+      "group": "intakeApi",
+      "http_method": "GET",
+      "id": "endpoint_client_fn:intakeApi.comments",
+      "method_name": "comments",
+      "path_normalized": "/intake/requests/{param}/comments",
+      "path_template": "/intake/requests/${id}/comments",
+      "response_type": "RequestComment[]",
       "type": "endpoint_client_fn"
     },
     {
@@ -17335,7 +17456,7 @@
     {
       "file": "frontend/src/lib/endpoints.ts",
       "id": "endpoint_client_group:intakeApi",
-      "method_count": 45,
+      "method_count": 48,
       "name": "intakeApi",
       "type": "endpoint_client_group"
     },
@@ -18531,6 +18652,24 @@
       "file": "backend/alembic/versions/0092_notice_dept_viewers.py",
       "id": "migration:0092_notice_dept_viewers",
       "revision": "0092_notice_dept_viewers",
+      "type": "migration"
+    },
+    {
+      "down_revision": [
+        "0092_notice_dept_viewers"
+      ],
+      "file": "backend/alembic/versions/0093_intake_comment.py",
+      "id": "migration:0093_intake_comment",
+      "revision": "0093_intake_comment",
+      "type": "migration"
+    },
+    {
+      "down_revision": [
+        "0093_intake_comment"
+      ],
+      "file": "backend/alembic/versions/0094_finished_runs_complete.py",
+      "id": "migration:0094_finished_runs_complete",
+      "revision": "0094_finished_runs_complete",
       "type": "migration"
     },
     {
@@ -20047,6 +20186,29 @@
       "org_scoped": true,
       "soft_delete": false,
       "table": "resource_grant",
+      "type": "model"
+    },
+    {
+      "domain": "intake",
+      "file": "backend/app/intake/models.py",
+      "fk_columns": [
+        {
+          "column": "request_id",
+          "ref": "intake_request.id"
+        }
+      ],
+      "id": "model:intake:IntakeComment",
+      "mixins": [
+        "ActorTrackedMixin",
+        "IdMixin",
+        "OrgScopedMixin",
+        "TableNameMixin",
+        "TimestampMixin"
+      ],
+      "name": "IntakeComment",
+      "org_scoped": true,
+      "soft_delete": false,
+      "table": "intake_comment",
       "type": "model"
     },
     {
@@ -23185,6 +23347,27 @@
       "file": "backend/app/intake/schemas.py",
       "id": "schema:intake:RequestActivityResponse",
       "name": "RequestActivityResponse",
+      "type": "schema"
+    },
+    {
+      "domain": "intake",
+      "file": "backend/app/intake/schemas.py",
+      "id": "schema:intake:RequestAnswers",
+      "name": "RequestAnswers",
+      "type": "schema"
+    },
+    {
+      "domain": "intake",
+      "file": "backend/app/intake/schemas.py",
+      "id": "schema:intake:RequestCommentCreate",
+      "name": "RequestCommentCreate",
+      "type": "schema"
+    },
+    {
+      "domain": "intake",
+      "file": "backend/app/intake/schemas.py",
+      "id": "schema:intake:RequestCommentResponse",
+      "name": "RequestCommentResponse",
       "type": "schema"
     },
     {
@@ -26864,6 +27047,12 @@
       "file": "frontend/src/lib/types.ts",
       "id": "ts_interface:RequestActivityItem",
       "name": "RequestActivityItem",
+      "type": "ts_interface"
+    },
+    {
+      "file": "frontend/src/lib/types.ts",
+      "id": "ts_interface:RequestComment",
+      "name": "RequestComment",
       "type": "ts_interface"
     },
     {
